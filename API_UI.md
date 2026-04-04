@@ -17,6 +17,10 @@ c2.ui.unregister_window(id)
 c2.ui.register_settings_page(spec)
 c2.ui.update_settings_page(id, spec)
 c2.ui.unregister_settings_page(id)
+
+c2.ui.register_host_panel(spec)
+c2.ui.update_host_panel(id, spec)
+c2.ui.unregister_host_panel(id)
 ```
 
 ## Surfaces
@@ -76,6 +80,39 @@ Rules:
 - `children` defaults to an empty list when omitted.
 - Settings pages appear inside the shared Plugins area of the Settings window.
 
+### Host-panel spec
+
+```lua
+{
+  id = "appearance_tools",
+  slot = "settings.appearance",
+  title = "Plugin Controls",
+  summary = "Optional short description for the plugin-owned block",
+  order = 100,
+  style = { ... },
+  children = { ... }
+}
+```
+
+Rules:
+
+- `id` and `slot` are required. All other host-panel fields are optional.
+- `slot` must be one of the documented host extension points.
+- `title` is optional; when present, Crust renders it as the block heading.
+- `summary` is optional helper text under the heading.
+- `order` defaults to `0`; lower numbers render earlier within the same slot.
+- `style` is optional.
+- `children` defaults to an empty list when omitted.
+- Host panels render as separate plugin-owned blocks inside stable Crust UI slots.
+
+Supported `slot` values:
+
+- `settings.integrations`
+- `settings.appearance`
+- `settings.chat`
+- `sidebar.top`
+- `channel_header`
+
 ## Functions
 
 ### `c2.ui.register_window(spec)`
@@ -111,6 +148,19 @@ source of truth for the settings-page id.
 ### `c2.ui.unregister_settings_page(id)`
 
 Removes a retained settings page.
+
+### `c2.ui.register_host_panel(spec)`
+
+Registers or replaces one plugin-owned host panel in a named Crust UI slot.
+
+### `c2.ui.update_host_panel(id, spec)`
+
+Replaces the retained host panel with id `id`. The first argument is the source
+of truth for the host-panel id.
+
+### `c2.ui.unregister_host_panel(id)`
+
+Removes a retained host panel.
 
 ## Widget Schema
 
@@ -331,6 +381,12 @@ See [API_Events.md](./API_Events) for the callback payload reference.
 Plugin UI callback payloads use `surface_kind`, `surface_id`, `widget_id`, and
 `form_values` consistently across action, change, and submit events.
 
+`surface_kind` is currently:
+
+- `window`
+- `settings_page`
+- `host_panel`
+
 The UI-related event kinds are:
 
 - `c2.EventType.PluginUiAction`
@@ -379,7 +435,9 @@ end)
 For fuller examples, see
 [`plugins/ui_window_showcase_plugin/init.lua`](../plugins/ui_window_showcase_plugin/init.lua)
 and
-[`plugins/ui_settings_demo_plugin/init.lua`](../plugins/ui_settings_demo_plugin/init.lua).
+[`plugins/ui_settings_demo_plugin/init.lua`](../plugins/ui_settings_demo_plugin/init.lua),
+plus
+[`plugins/ui_host_panels_demo_plugin/init.lua`](../plugins/ui_host_panels_demo_plugin/init.lua).
 
 ## Related Docs
 
