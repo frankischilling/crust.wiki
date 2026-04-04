@@ -781,8 +781,8 @@ Fields:
 Notes:
 
 - plugin UI events are dispatched only to the owning plugin
-- `surface_kind` is currently `window` or `settings_page`.
-- `surface_id` matches the registered window id or settings-page id.
+- `surface_kind` is currently `window`, `settings_page`, or `host_panel`.
+- `surface_id` matches the registered window id, settings-page id, or host-panel id.
 - `action` is omitted when the widget did not declare one.
 - `value` is omitted when the action widget did not send one.
 - `form_values` is always a table; it may be empty.
@@ -801,7 +801,8 @@ Fields:
 Notes:
 
 - plugin UI events are dispatched only to the owning plugin
-- `surface_id` matches the registered window id or settings-page id.
+- `surface_kind` is currently `window`, `settings_page`, or `host_panel`.
+- `surface_id` matches the registered window id, settings-page id, or host-panel id.
 - `value` is the changed widget value.
 - `value` is emitted as a plain Lua string, boolean, number, or array of strings.
 - `form_values` is the current host-form snapshot for the surface.
@@ -821,7 +822,8 @@ Fields:
 Notes:
 
 - plugin UI events are dispatched only to the owning plugin
-- `surface_id` matches the registered window id or settings-page id.
+- `surface_kind` is currently `window`, `settings_page`, or `host_panel`.
+- `surface_id` matches the registered window id, settings-page id, or host-panel id.
 - `widget_id` is omitted when the submit originated from a surface-level action without a widget id.
 - `action` is omitted when the submit widget did not declare one.
 - `form_values` is the current host-form snapshot for the surface.
