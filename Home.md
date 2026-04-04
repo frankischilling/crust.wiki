@@ -2,13 +2,13 @@
 
 Start here:
 
-- [Plugin Installation](./Installation.md)
-- [Plugin Lifecycle](./Lifecycle.md)
-- [Plugin API Reference](./API.md)
-- [Core And Callbacks](./API_Core.md)
+- [Plugin Installation](./Installation)
+- [Plugin Lifecycle](./Lifecycle)
+- [Plugin API Reference](./API)
+- [Core And Callbacks](./API_Core)
 - [UI](./API_UI.md)
-- [Chat And Channels](./API_Chat.md)
-- [Accounts And Settings](./API_Accounts_Settings.md)
-- [Moderation And Creator Tools](./API_Moderation.md)
-- [Events](./API_Events.md)
-- [Plugin Examples](./Examples.md)
+- [Chat And Channels](./API_Chat)
+- [Accounts And Settings](./API_Accounts_Settings)
+- [Moderation And Creator Tools](./API_Moderation)
+- [Events](./API_Events)
+- [Plugin Examples](./Examples)
