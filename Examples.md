@@ -15,6 +15,7 @@ plugin directory.
 - `channel_toolbox_plugin`
 - `ui_window_showcase_plugin`
 - `ui_settings_demo_plugin`
+- `ui_host_panels_demo_plugin`
 
 ## What They Show
 
@@ -28,6 +29,7 @@ plugin directory.
 - `channel_toolbox_plugin`: channel lookup, sending messages, local notes, and clearing message buffers
 - `ui_window_showcase_plugin`: floating plugin window, host-form fields, submit events, retained updates, and a `link_button` that still emits callbacks; see [UI](./API_UI)
 - `ui_settings_demo_plugin`: plugin-owned settings page in the shared Plugins area of the Settings window with host-form submit handling; see [UI](./API_UI)
+- `ui_host_panels_demo_plugin`: plugin-owned host panels rendered in `settings.appearance`, `sidebar.top`, and `channel_header`; see [UI](./API_UI)
 
 ## Suggested Reading Order
 
@@ -38,7 +40,8 @@ plugin directory.
 5. `loader_progress_demo_plugin`
 6. `ui_window_showcase_plugin`
 7. `ui_settings_demo_plugin`
-8. `api_tour_plugin`
+8. `ui_host_panels_demo_plugin`
+9. `api_tour_plugin`
 
 ## Install
 
