@@ -6,13 +6,13 @@ of this wiki is parity with the Lua surface that exists today.
 
 ## Pages
 
-- [Core and callbacks](./API_Core.md)
-- [UI](./API_UI.md)
-- [Chat and channels](./API_Chat.md)
-- [Accounts and settings](./API_Accounts_Settings.md)
-- [Moderation and creator tools](./API_Moderation.md)
-- [Events](./API_Events.md)
-- [Examples](./Examples.md)
+- [Core and callbacks](./API_Core)
+- [UI](./API_UI)
+- [Chat and channels](./API_Chat)
+- [Accounts and settings](./API_Accounts_Settings)
+- [Moderation and creator tools](./API_Moderation)
+- [Events](./API_Events)
+- [Examples](./Examples)
 
 ## Global Tables And Namespaces
 
@@ -56,7 +56,7 @@ bridge.
 `c2.ui` is the declarative retained UI namespace for plugin-owned floating
 windows and plugin settings pages.
 
-See [API_UI.md](./API_UI.md).
+See [API_UI.md](./API_UI).
 
 ## API Conventions
 
