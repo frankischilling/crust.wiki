@@ -6,7 +6,7 @@ Start here:
 - [Plugin Lifecycle](./Lifecycle)
 - [Plugin API Reference](./API)
 - [Core And Callbacks](./API_Core)
-- [UI](./API_UI.md)
+- [UI](./API_UI)
 - [Chat And Channels](./API_Chat)
 - [Accounts And Settings](./API_Accounts_Settings)
 - [Moderation And Creator Tools](./API_Moderation)
