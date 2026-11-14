@@ -5,7 +5,7 @@
 - [Features and keybinds](./Features-and-keybinds)
 - [Build, package, and run](./Building)
 - [Chat behavior and performance audit](./Audit)
-- [Release notes v0.5.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.1.md)
+- [Chat delivery, emotes, and history follow-up](./Audit-follow-up)
 
 ## Plugins
 
@@ -19,3 +19,17 @@
 - [Moderation and creator tools](./API_Moderation)
 - [Events](./API_Events)
 - [Examples](./Examples)
+
+## Release notes
+
+- [v0.5.2](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.2.md)
+- [v0.5.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.1.md)
+- [v0.5.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.0.md)
+- [v0.4.9](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.9.md)
+- [v0.4.8](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.8.md)
+- [v0.4.6](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.6.md)
+- [v0.4.5](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.5.md)
+- [v0.4.3](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.3.md)
+- [v0.4.2](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.2.md)
+- [v0.4.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.1.md)
+- [v0.3.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.3.0.md)
