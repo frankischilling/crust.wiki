@@ -6,6 +6,7 @@
 - [Build, package, and run](./Building)
 - [Chat behavior and performance audit](./Audit)
 - [Chat delivery, emotes, and history follow-up](./Audit-follow-up)
+- [Startup, private history, and navigation fixes](./Startup-and-navigation-audit)
 
 ## Plugins
 
@@ -22,6 +23,7 @@
 
 ## Release notes
 
+- [v0.5.3](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.3.md)
 - [v0.5.2](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.2.md)
 - [v0.5.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.1.md)
 - [v0.5.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.0.md)
