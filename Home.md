@@ -7,6 +7,8 @@
 - [Chat behavior and performance audit](./Audit)
 - [Chat delivery, emotes, and history follow-up](./Audit-follow-up)
 - [Startup, private history, and navigation fixes](./Startup-and-navigation-audit)
+- [UI, chat workflows, and performance](./UI-chat-and-performance-audit)
+- [Chat cards, Mentions, and badge loading](./Chat-cards-and-badge-loading-audit)
 
 ## Plugins
 
@@ -23,6 +25,8 @@
 
 ## Release notes
 
+- [v0.5.5](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.5.md)
+- [v0.5.4](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.4.md)
 - [v0.5.3](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.3.md)
 - [v0.5.2](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.2.md)
 - [v0.5.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.1.md)
