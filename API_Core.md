@@ -1,6 +1,7 @@
-# Core And Callbacks
+# Core and callbacks
 
-This page covers the shared helpers every plugin usually touches first.
+These helpers register commands and callbacks, read app state, and control
+filters, uploads, sounds, and shortcuts.
 
 ## `c2.log(level, ...parts)`
 
@@ -71,16 +72,10 @@ Schedule `callback()` to run later on the plugin VM.
 
 ## `c2.reload_plugins()`
 
-Reload all plugins from disk.
+Reload all plugins from disk and rebuild the plugin registry. This calls the
+host's reload command and does not return a payload table.
 
-- this is an action helper, not a fetch helper
-- it causes the host to rebuild the plugin registry from the current plugin
-  directories
-- it does not add a new Crust capability beyond the existing Rust reload
-  command
-- it does not return a payload table
-
-## Read-Only Helpers
+## Read-only helpers
 
 ## `c2.plugin_dir()`
 
@@ -108,9 +103,6 @@ Fields:
 - `username`: omitted when no authenticated account is active
 - `user_id`: omitted when no authenticated account is active
 - `display_name`: omitted when no authenticated account is active
-
-`username`, `user_id`, and `display_name` are omitted when no authenticated
-account is active.
 
 ## `c2.current_channel()`
 
@@ -145,6 +137,98 @@ Channel snapshot fields:
 - `twitch`
 - `kick`
 - `irc`
+
+## Filter expressions
+
+Plugins can parse and evaluate the same typed expressions used by chat filters.
+The [identifier definitions](https://github.com/frankischilling/crust/blob/main/crates/core/src/filters/context.rs) list the
+available names and types; the [parser](https://github.com/frankischilling/crust/blob/main/crates/core/src/filters/parser.rs)
+defines the grammar.
+
+### `c2.filters_parse(expression)`
+
+Parse and type-check a filter expression against the chat-message typing
+context. Returns a table:
+
+- on success: `{ ok = true, type = "Bool" }` (the `type` field is the
+  label of the result type, usually `Bool`)
+- on failure: `{ ok = false, error = "<message>" }`
+
+### `c2.filters_evaluate(expression, context)`
+
+Parse, type-check, and evaluate `expression` against a Lua table of
+identifier -> value bindings.
+
+- `expression`: filter expression string
+- `context`: table keyed by identifier name (`author.login`,
+  `message.content`, `channel.name`, `flags.reply`, ...). Values may be
+  booleans, numbers, strings, or string-array tables.
+
+Return values:
+
+- on success: a boolean (the expression's truthiness)
+- on parse / type error: `nil, error_message`
+
+An identifier missing from the supplied `context` evaluates to `false`.
+Supply the declared value type for each identifier used by the expression.
+
+When Crust builds a message filter context, `flags.shared` and `flags.whisper`
+reflect the message's Shared Chat and whisper metadata. A Lua caller passes
+those values in its own `context` table.
+
+## Uploader
+
+### `c2.upload_image(channel, bytes_b64, format, source_path?)`
+
+Queue an image upload through the configured uploader endpoint.
+
+- `channel`: channel snapshot table (e.g. `ctx.channel`)
+- `bytes_b64`: base64-encoded image bytes
+- `format`: file extension without the dot (`"png"`, `"gif"`, `"jpeg"`)
+- `source_path`: optional original on-disk path
+
+The upload progresses asynchronously. Subscribe to
+`c2.EventType.UploadStarted` and `c2.EventType.UploadFinished` to observe
+progress; on success the resolved URL is also appended to the input
+buffer of `channel` by the host.
+
+## Sound events
+
+### `c2.set_sound_settings(events)`
+
+Replace the full per-event sound settings map. `events` is keyed by
+event name (`mention`, `whisper`, `subscribe`, `raid`,
+`custom_highlight`); each value is a table of `{ enabled, path, volume }`.
+Missing keys fall back to the host default.
+
+Subscribe to `c2.EventType.SoundSettingsUpdated` to observe the current
+snapshot (emitted on startup and after every successful change).
+
+### `c2.get_sound_settings()`
+
+Return the current sound settings map in the same shape as the `events`
+argument to `set_sound_settings`. Use this when a plugin loads after the startup
+`SoundSettingsUpdated` event. If no snapshot has been cached, it returns host
+defaults.
+
+## Hotkeys
+
+### `c2.set_hotkey_bindings(bindings)`
+
+Replace the full hotkey binding map. `bindings` is keyed by action key
+(`zoom_in`, `open_quick_switcher`, `next_tab`, ...); each value is a table
+of `{ ctrl, shift, alt, command, key }`. Missing keys keep their prior
+(or default) binding.
+
+Subscribe to `c2.EventType.HotkeyBindingsUpdated` to observe the current
+snapshot (emitted on startup and after every successful change).
+
+### `c2.get_hotkey_bindings()`
+
+Return the current shortcut map in the same shape as the `bindings` argument
+to `set_hotkey_bindings`. Use this when a plugin loads after the startup
+`HotkeyBindingsUpdated` event. If no snapshot has been cached, it returns the
+built-in defaults.
 
 ## Example
 

@@ -1,14 +1,21 @@
-# Crust Docs Home
+# Crust documentation
 
-Start here:
+## Using and building Crust
 
-- [Plugin Installation](./Installation)
-- [Plugin Lifecycle](./Lifecycle)
-- [Plugin API Reference](./API)
-- [Core And Callbacks](./API_Core)
-- [UI](./API_UI)
-- [Chat And Channels](./API_Chat)
-- [Accounts And Settings](./API_Accounts_Settings)
-- [Moderation And Creator Tools](./API_Moderation)
+- [Features and keybinds](./Features-and-keybinds)
+- [Build, package, and run](./Building)
+- [Chat behavior and performance audit](./Audit)
+- [Release notes v0.5.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.1.md)
+
+## Plugins
+
+- [Installation](./Installation)
+- [Lifecycle](./Lifecycle)
+- [API reference](./API)
+- [Core and callbacks](./API_Core)
+- [UI and host panels](./API_UI)
+- [Chat and channels](./API_Chat)
+- [Accounts and settings](./API_Accounts_Settings)
+- [Moderation and creator tools](./API_Moderation)
 - [Events](./API_Events)
-- [Plugin Examples](./Examples)
+- [Examples](./Examples)
