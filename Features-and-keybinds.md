@@ -109,9 +109,9 @@ commands. Kick and generic IRC support remain beta features.
 - Active 7TV channel-set changes and reconnect reconciliation, with stale
   subscription and snapshot checks
 
-Chat works without `user:read:emotes`. Twitch follower emotes that require a
-channel query and live updates for global and personal sets remain follow-ups in
-[issue #9](https://github.com/frankischilling/crust/issues/9).
+Chat works without `user:read:emotes`. FFZ uses metadata refreshes. The
+[UI and performance audit](./UI-chat-and-performance-audit) explains provider limits,
+cached-snapshot behavior, and the measured rendering workloads.
 
 ### Whispers
 
