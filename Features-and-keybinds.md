@@ -36,6 +36,27 @@ commands. Kick and generic IRC support remain beta features.
   - reopen recently closed panes with their drafts, search, filters, and previous position
   - saved divider positions, focus, search fields, and filter selections restored at startup
 
+### Detached chats and overlays
+
+Open the chat header's options menu, then choose Open in new window or Open
+overlay. The flat menu fits its action labels within the available window space.
+Up to 16 chat windows can be open. Each has its own composer, reply target,
+search, filters, emote picker, and scroll position.
+
+Returning to the composer after using its emote picker or search keeps the same
+native window. Native chat and search windows initialize their own accessibility
+support.
+
+Window size, position, search, filters, and overlay settings survive a restart.
+Drafts and recently closed windows last for the session. Closing a channel's main
+tab keeps its detached chats connected; closing the last view leaves the channel.
+
+Choose Manage chat windows from the same header menu to show or close a window,
+reopen a recently closed one, or restore its main tab. Reset position brings an
+offscreen window beside the main window. Overlays have a background-opacity
+slider labeled Background and an explicit Click-through mode. Use Interact in
+the manager to restore mouse and keyboard control of an overlay.
+
 ### Desktop UI shell
 
 - Join dialog and account/login switcher dialogs
@@ -47,14 +68,19 @@ commands. Kick and generic IRC support remain beta features.
 - Searchable settings with per-page scroll positions and responsive rule editors
 - Account removal confirmation and a scrolling account list with a visible Close control
 - Compact startup status while chat, settings, and navigation remain available
-- Icon controls with visible keyboard focus and labels for accessibility tools
+- Icon controls with visible keyboard focus, accessible button actions and labels,
+  and the current state of toggles
 - Layout controls that show the active layout and disable the sidebar when the
   window is too narrow
+- Crash reports and IRC status remain within small windows. Failed report deletions
+  stay available for retry; restarting from the report dialog saves through the
+  normal shutdown path.
 
 ### Messages and rendering
 
 - Message types rendered in chat include:
   - standard chat and actions
+  - announcements with sender details, badges, emotes, and the notice color
   - subscriptions, raids, bits, channel points redemptions
   - hype train begin/progress/end with progress bar + level + top contributor (`channel.hype_train.*` EventSub)
   - shared chat (cross-channel mirror) with source-channel chip, source mod/vip badges, and notification suppression for already-open source channels
@@ -273,7 +299,10 @@ found until you update the selection.
 - Ordered background log writes and an indexed Mentions query
 - Older local history paging, including messages with identical timestamps and rows without server IDs
 - Per-channel message search/filter UI
-- Cross-channel search with predicates such as `from:<user>`, `has:link`, `in:<channel>`, and `regex:"<pattern>"`
+- Local search fields fit the popup width. Help and regex errors wrap, and a
+  scrollbar appears only when the form is taller than the window.
+- Cross-channel search with predicates such as `from:<user>`, `has:link`, `in:<channel>`, `is:announcement`, and `regex:"<pattern>"`
+- Saved expression filters can match announcements with `flags.announcement`.
 - Search navigation that follows input/result focus and leaves other controls' keys alone
 - Search results and recent messages in user cards use the chat renderer for
   emotes, badges, replies, subscription messages, links, and message actions
@@ -340,6 +369,8 @@ cancels an unfinished capture.
 | Ctrl+K | Open quick switch palette |
 | Ctrl+F | Open message search on active channel/pane |
 | Ctrl+Shift+F | Open cross-channel search popup (predicate DSL) |
+| Ctrl+, | Open settings |
+| Ctrl+W | Close the focused chat window, split, or channel tab |
 | Escape | Close quick switch or the focused search controls |
 | Ctrl+Tab, Ctrl+PageDown, Alt+Right | Next channel (prioritizes mentions/unread) |
 | Ctrl+Shift+Tab, Ctrl+PageUp, Alt+Left | Previous channel (prioritizes mentions/unread) |
@@ -351,6 +382,10 @@ cancels an unfinished capture.
 | Ctrl+= | Increase chat font size |
 | Ctrl+- | Decrease chat font size |
 | Ctrl+0 | Reset chat font size |
+
+In a detached chat, Ctrl+F searches that window. Ctrl+K, Ctrl+Shift+F, and Ctrl+,
+bring the main window forward for quick switch, cross-channel search, and settings.
+Ctrl+W closes only the detached window that has focus.
 
 ### Chat panes
 
@@ -529,4 +564,4 @@ User-defined command aliases (Settings -> Commands) dispatch after the built-in 
 - [UI API](./API_UI)
 - [Events API](./API_Events)
 - [Plugin API reference](./API)
-- [Release notes v0.6.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.6.0.md)
+- [Release notes v0.7.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.7.0.md)
