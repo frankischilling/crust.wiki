@@ -40,6 +40,8 @@ commands. Kick and generic IRC support remain beta features.
 - Optional analytics side panel
 - Optional IRC status diagnostics panel
 - Optional performance overlay for chat rendering stats
+- Searchable settings with per-page scroll positions and responsive rule editors
+- Account removal confirmation and a scrolling account list with a visible Close control
 - Compact startup status while chat, settings, and navigation remain available
 - Icon controls with visible keyboard focus and labels for accessibility tools
 - Layout controls that show the active layout and disable the sidebar when the
@@ -63,17 +65,21 @@ commands. Kick and generic IRC support remain beta features.
   - URLs
   - emoji
 - URL detection and Open Graph/Twitter card preview metadata
-- Message deletion and user-message clear handling in UI
+- Message deletions, user clears, and channel clears update chat and Mentions,
+  including saved and delayed history
 - Optional timestamp rendering (12h/24h, with/without seconds)
 - Optional long-message collapse with configurable line limits
-- Unicode-aware tokenization that preserves whitespace and ignores reversed
-  native-emote ranges
+- Unicode-aware tokenization that preserves whitespace and ignores invalid or
+  overlapping native-emote ranges
 
 ### Input and command UX
 
 - Message input history recall (arrow keys)
+- Emote picker access in narrow panes, with the character count below the input when needed
 - Rejected sends keep their original draft and reply context for recovery
 - `:` emote autocomplete and Tab completion
+- Scrollable completion menus that fit short windows and enlarged fonts, with
+  pointer selection that returns focus to the composer
 - Slash command handling for chat, moderation, and creator workflows
 - Command usage tracking for ranking/autocomplete improvements
 - Custom command aliases (`/hi = /me says hi {1}`) with `{channel}`, `{user}`, `{input}`, `{streamer}` variables
@@ -91,15 +97,17 @@ commands. Kick and generic IRC support remain beta features.
 - Channel emotes stay in their channel; personal emotes resolve for their owner
 - Paginated Twitch account inventory for the picker, autocomplete, and outgoing
   emote ranges, with the optional `user:read:emotes` scope
+- Follower emotes restricted to their channel and the account that can use them
 - Provider and scope precedence is consistent between chat, autocomplete, and the picker
-- Animated emote support (GIF/WebP)
+- Animated emote support (GIF/WebP), with bounded background decoding
+- Layered 7TV and BTTV global overlay emotes in chat and whispers, including live 7TV flag changes
 - Emoji tokenization/rendering via Twemoji URLs
 - Badge rendering from global/channel badge sources
 - 7TV sender colors, selected username paints, badges, and avatars
 - Emote picker features:
   - favorites
   - recents
-  - provider preference boost
+  - provider order preferences
   - focused search, Ctrl+Tab / Ctrl+Shift+Tab navigation, and insertion at the caret
   - favorites menus that stay open while the pointer moves from an emote to an action
 - Emote image caching in memory and on disk
@@ -108,6 +116,11 @@ commands. Kick and generic IRC support remain beta features.
   with 7TV channel-set updates also available on Kick
 - Active 7TV channel-set changes and reconnect reconciliation, with stale
   subscription and snapshot checks
+- Live global and one selected personal 7TV set per sender, with ownership and membership refreshes
+- Coalesced channel refreshes and five-minute global metadata refreshes that retain usable catalogs on failure
+- Automatic retries for failed channel providers after a 30-second cooldown,
+  with successful catalogs and valid empty results preserved
+- Smaller 7TV assets for ordinary rendering, with larger images kept for HD previews
 
 Chat works without `user:read:emotes`. FFZ uses metadata refreshes. The
 [UI and performance audit](./UI-chat-and-performance-audit) explains provider limits,
@@ -125,7 +138,9 @@ cached-snapshot behavior, and the measured rendering workloads.
 - Legacy rows with no owner or only a login-based owner stay stored but are not
   assigned to a current account
 - Sender IDs survive saved history, allowing personal emotes to resolve for their owner
-- Reply uses the visible composer and preserves an existing draft
+- Reply opens the whisper composer without requiring a joined channel
+- Per-recipient drafts remain available until a successful send response;
+  failed attempts can be recovered without replacing newer text
 - Temporary send-failure notices visible only to the owning account, cleared on
   account changes or logout
 
@@ -149,6 +164,8 @@ cached-snapshot behavior, and the measured rendering workloads.
   - shared filter strip (login or message text)
   - per-row approve / deny actions and bulk approve / bulk deny
   - keyboard nav: `J` / `K` focus, `A` / `D` approve / deny, `Shift+A` / `Shift+D` bulk, `Tab` / `Shift+Tab` switch tab
+  - shortcuts require the active, expanded window; text editors keep ordinary
+    typing and Tab behavior, and navigation follows the filtered queue
 - Creator tools:
   - polls (create/end/cancel)
   - predictions (create/lock/resolve/cancel)
@@ -167,6 +184,7 @@ cached-snapshot behavior, and the measured rendering workloads.
 - Stream tracking for channel presence indicators
 - Live / followed-channels feed virtual tab fed by `stream.online` / `stream.offline` EventSub
 - Mentions-only cross-channel feed tab with restart-survival via local SQLite log
+- Word-boundary mention matching and channel-scoped nickname aliases
 - Tab visibility rules ("Hide when offline" per-channel)
 - Desktop notifications for mentions/highlights/whispers (configurable)
 - In-app event toast banners for high-visibility events
@@ -209,9 +227,11 @@ them visible with reduced emphasis.
 
 - Recent-message history load on join (recent-messages API with IVR fallback)
 - Per-channel local message logging and indexing (SQLite)
+- Ordered background log writes and an indexed Mentions query
 - Older local history paging, including messages with identical timestamps and rows without server IDs
 - Per-channel message search/filter UI
 - Cross-channel search with predicates such as `from:<user>`, `has:link`, `in:<channel>`, and `regex:"<pattern>"`
+- Search navigation that follows input/result focus and leaves other controls' keys alone
 - Case-insensitive search regexes by default; inline regex flags can request case-sensitive matching
 - Subscriber-tier searches distinguish tier from subscription length; comma-separated `is:` values match any listed flag
 - Data directories via `directories::ProjectDirs` for config/cache/logs
@@ -234,7 +254,7 @@ messages; ordinary live chat keeps its 1,500-message limit.
 - Filter engine bridge: `c2.filters_parse(expr)` / `c2.filters_evaluate(expr, ctx)` for the typed expression DSL
 - Image uploader bridge: `c2.upload_image(channel, bytes_b64, format, source_path?)`
 - Sound + hotkey bridges: `c2.set_sound_settings(events)` / `c2.get_sound_settings()` and `c2.set_hotkey_bindings(bindings)` / `c2.get_hotkey_bindings()`
-- Example plugins in [plugins](https://github.com/frankischilling/crust/tree/main/plugins), including `c9_api_expansion_demo` for the filter, uploader, sound, and shortcut APIs
+- Example plugins in [plugins](https://github.com/frankischilling/crust/tree/main/plugins/), including `c9_api_expansion_demo` for the filter, uploader, sound, and shortcut APIs
 
 ### Updater and release flow
 
@@ -272,7 +292,7 @@ cancels an unfinished capture.
 | Ctrl+K | Open quick switch palette |
 | Ctrl+F | Open message search on active channel/pane |
 | Ctrl+Shift+F | Open cross-channel search popup (predicate DSL) |
-| Escape | Close quick switch or close search (when open) |
+| Escape | Close quick switch or the focused search controls |
 | Ctrl+Tab, Ctrl+PageDown, Alt+Right | Next channel (prioritizes mentions/unread) |
 | Ctrl+Shift+Tab, Ctrl+PageUp, Alt+Left | Previous channel (prioritizes mentions/unread) |
 | Ctrl+1 .. Ctrl+9 | Jump directly to channel tab index 1..9 |
@@ -346,7 +366,6 @@ are passed to the chat server.
 - /clearmessages
 - /reloadplugins
 - /pluginsreload
-- /chatters
 - /fakemsg <text>
 - /openurl <url>
 - /logs open the Crust log/data folder in the system file manager
@@ -431,8 +450,4 @@ User-defined command aliases (Settings -> Commands) dispatch after the built-in 
 - [UI API](./API_UI)
 - [Events API](./API_Events)
 - [Plugin API reference](./API)
-- [Release notes v0.5.2](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.2.md)
-- [Release notes v0.5.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.1.md)
-- [Release notes v0.5.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.0.md)
-- [Release notes v0.4.9](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.9.md)
-- [Release notes v0.4.3](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.4.3.md)
+- [Release notes v0.5.6](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.6.md)
