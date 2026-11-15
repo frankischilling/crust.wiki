@@ -7,11 +7,13 @@
 - [Chat behavior and performance audit](./Audit)
 - [Chat delivery, emotes, and history follow-up](./Audit-follow-up)
 - [Startup, private history, and navigation fixes](./Startup-and-navigation-audit)
-- [UI, chat workflows, and performance](./UI-chat-and-performance-audit)
+- [Settings, emote ownership, and rendering responsiveness](./UI-chat-and-performance-audit)
 - [Chat cards, Mentions, and badge loading](./Chat-cards-and-badge-loading-audit)
 - [Chat loading, emotes, and navigation](./Chat-loading-emotes-and-navigation)
 - [Chat rendering, input, and saved layouts](./Chat-rendering-input-and-saved-layouts)
 - [7TV paints, image loading, and chat controls](./Name-paints-image-loading-and-chat-controls)
+- [Search, subscriber messages, and live updates](./Search-subscriber-messages-and-live-updates)
+- [Pane layouts, rich message views, and emote loading](./Pane-layouts-message-views-and-emote-loading)
 
 ## Plugins
 
@@ -28,6 +30,8 @@
 
 ## Release notes
 
+- [v0.6.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.6.0.md)
+- [v0.5.9](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.9.md)
 - [v0.5.8](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.8.md)
 - [v0.5.7](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.7.md)
 - [v0.5.6](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.5.6.md)
