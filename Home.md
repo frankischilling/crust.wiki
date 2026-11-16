@@ -16,6 +16,7 @@
 - [Pane layouts, rich message views, and emote loading](./Pane-layouts-message-views-and-emote-loading)
 - [Chat windows, search, and recovery](./Chat-windows-search-and-recovery)
 - [Chat state, channel banners, and image loading](./Chat-state-channel-banners-and-image-loading)
+- [Chat recovery, previews, and image loading](./Chat-recovery-previews-and-image-loading)
 
 ## Plugins
 
@@ -32,6 +33,7 @@
 
 ## Release notes
 
+- [v0.7.2](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.7.2.md)
 - [v0.7.1](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.7.1.md)
 - [v0.7.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.7.0.md)
 - [v0.6.0](https://github.com/frankischilling/crust/blob/main/docs/releases/Release_v0.6.0.md)
